@@ -1,0 +1,504 @@
+npm create vite@latest my-react-app --template react
+
+npm install
+
+npm run dev
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+function Hello() {
+
+  return <h1>Hello React!</h1>;
+
+}
+
+
+export default Hello;
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+import Hello from "./Hello";
+
+
+function App() {
+
+  return (
+
+	<div>
+
+  	<Hello />
+
+	</div>
+
+  );
+
+}
+
+
+export default App;
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+function Header() {
+
+  return <h1>Hello React</h1>;
+
+}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+<h1>{userName}</h1>
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+<>
+
+  <h1>Title</h1>
+
+  <p>Description</p>
+
+</>
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+function Card({ title }) {
+
+  return <h2>{title}</h2>;
+
+}
+
+
+—----------------------------------------------------------------------------------------------------------------------------function Modal({ children }) {
+
+  return <div className="modal">{children}</div>;
+
+}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+{items.map(item => (
+
+  <li key={item.id}>{item.title}</li>
+
+))}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+{isLoggedIn && <Dashboard />}
+
+{isAdmin ? <Admin /> : <User />}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+interface ButtonProps {
+
+  label: string;
+
+  onClick: () => void;
+
+}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+const [count, setCount] = useState(0);
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+<button onClick={handleClick}>Click</button>
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+onClick={() => handleSelect('tab1')}
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+<input
+
+  value={name}
+
+  onChange={e => setName(e.target.value)}
+
+/>
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+<p className={isActive ? 'active' : ''}>Style me</p>
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+import './App.css';
+
+
+// Component 1: Header (Uses parameters/props)
+
+const Header = ({ name, motto }) => (
+
+  <header className="profile-header">
+
+    <h1>{name}</h1>
+
+    <p className="motto">{motto}</p>
+
+  </header>
+
+);
+
+
+// Component 2: Card (Uses {children} to wrap content)
+
+const Card = ({ title, children }) => (
+
+  <div className="card">
+
+    <h2 className="card-title">{title}</h2>
+
+    <div className="card-content">
+
+      {children}
+
+    </div>
+
+  </div>
+
+);
+
+
+// Component 3: InfoRow (A reusable parameter component)
+
+const InfoRow = ({ label, value }) => (
+
+  <p className="info-row">
+
+    <strong>{label}:</strong> {value}
+
+  </p>
+
+);
+
+
+function App() {
+
+  return (
+
+    <div className="main-container">
+
+      {/* Passing parameters to the Header component */}
+
+      <Header 
+
+        name="Laurence S. Mirandilla" 
+
+
+      />
+
+
+      {/* Using the Card component as a container for 'children' */}
+
+      <Card title="Personal Details">
+
+        <InfoRow label="Favorite Artist" value="Tame Impala" />
+
+        <InfoRow label="Motto" value="Keep It Simple Stupid." />
+
+        <InfoRow label="Location" value="Milky Way" />
+
+      </Card>
+
+
+      <Card title="Education">
+
+        <InfoRow label="School" value="USTAngelicum" />
+
+        <InfoRow label="Course" value="BS in Computer Science" />
+
+      </Card>
+
+
+      <Card title="Work Experience">
+
+        <div className="work-entry">
+
+          <p><strong>Chef</strong> Krusty Krab</p>
+
+          <small>1801 - Present</small>
+
+          <p>Who lives in a pineapple under the sea</p>
+
+        </div>
+
+      </Card>
+
+
+      <footer className="simple-footer">
+
+        <p>Built with React & Vite</p>
+
+      </footer>
+
+    </div>
+
+  );
+
+}
+
+
+export default App;
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+import { useState } from 'react'
+
+
+type Product = {
+
+  code: string
+
+  description: string
+
+  unitPrice: string
+
+  checked: boolean
+
+}
+
+
+function ProductForm() {
+
+  const [view, setView] = useState<"form" | "list">("form")
+
+
+  const [code, setCode] = useState('')
+
+  const [description, setDescription] = useState('')
+
+  const [unitPrice, setUnitPrice] = useState('')
+
+  const [checked, setChecked] = useState(false)
+
+
+  const [products, setProducts] = useState<Product[]>([])
+
+
+  const handleSubmit = (e: React.FormEvent) => {
+
+    e.preventDefault()
+
+
+    const newProduct: Product = {
+
+      code,
+
+      description,
+
+      unitPrice,
+
+      checked
+
+    }
+
+
+    setProducts([...products, newProduct])
+
+
+    setCode('')
+
+    setDescription('')
+
+    setUnitPrice('')
+
+    setChecked(false)
+
+
+    setView("list")
+
+  }
+
+
+  if (view === "list") {
+
+    return (
+
+      <div style={{ padding: "20px" }}>
+
+        <h1>Saved Products</h1>
+
+
+        {products.length === 0 ? (
+
+          <p>No products yet</p>
+
+        ) : (
+
+          products.map((p, index) => (
+
+            <div key={index} style={{ marginBottom: "10px" }}>
+
+                <button onClick={() => setView("form")}>
+
+          Another Request
+
+        </button>
+
+              <p>Product info is saved</p>
+
+              <p>Product Details:</p>
+
+              <p><b>Code:</b> {p.code}</p>
+
+              <p><b>Description:</b> {p.description}</p>
+
+              <p><b>Unit Price:</b> {p.unitPrice}</p>
+
+              <p><b>Is Active:</b> {p.checked ? "Yes" : "No"}</p>
+
+              <hr />
+
+            </div>
+
+          ))
+
+        )}
+
+
+        
+
+      </div>
+
+    )
+
+  }
+
+
+  return (
+
+    <form onSubmit={handleSubmit} >
+
+      <h1>Product Form</h1>
+
+      Code:
+
+      <input
+
+        value={code}
+
+        onChange={(e) => setCode(e.target.value)}
+
+        required
+
+      />
+
+      <br />
+
+      Description:
+
+      <input
+
+        value={description}
+
+        onChange={(e) => setDescription(e.target.value)}
+
+        required
+
+        style={{ width: "400px",
+
+    height: "120px"}}
+
+      />
+
+      <br />
+
+      Unit Price:
+
+      <input
+
+        type="number"
+
+        value={unitPrice}
+
+        onChange={(e) => setUnitPrice(e.target.value)}
+
+        required
+
+      />
+
+      <br />
+
+      <label>
+
+        <input
+
+          type="checkbox"
+
+          checked={checked}
+
+          onChange={(e) => setChecked(e.target.checked)}
+
+        />
+
+        Checked
+
+      </label>
+
+      <br /><br />
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+  )
+
+}
+
+
+export default ProductForm
+
+
+—----------------------------------------------------------------------------------------------------------------------------
+
+function Code  () {
+
+    return (
+
+        <h3>Code : <input type = "text"/></h3>
+
+    
+
+    )
+
+}
+
+export default Code
+
+—---------------------------------------------------------------------------------------------------------------------
+
+import { StrictMode } from 'react'
+
+import { createRoot } from 'react-dom/client'
+
+import './index.css'
+
+import ProductForm from './ProductForm.tsx'
+
+
+createRoot(document.getElementById('root')!).render(
+
+  <StrictMode>
+
+    <ProductForm />
+
+  </StrictMode>,
+
+)
